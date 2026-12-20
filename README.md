@@ -31,6 +31,11 @@ Developed in **August 2007** by Mike Haller. The perceptual hash module was
 originally a separate project (`image-dup-finder`, December 2011) and has
 been merged into JDupeFinder.
 
+In **December 2026**, the project was extended and cleaned up for
+publishing using the Qwen4 LLM and the [pi.dev](https://pi.dev) coding
+agent: build and lint tooling, documentation, CI, runtime fixes, and
+reconstructed UI resource bundles.
+
 ## Building
 
 Requires Java 17+ and Maven:
