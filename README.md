@@ -6,6 +6,8 @@ A duplicate file finder with **perceptual image hashing** (pHash) and a
 **virtual filesystem abstraction layer**. Includes a Swing-based graphical
 user interface.
 
+![JDupeFinder main window](docs/screenshot.png)
+
 > **Archive notice:** This project is an archive of experiments from 20+
 > years ago. It is not a mature project and is provided as-is for
 > historical reference. See the [development guide](docs/DEVELOPMENT.md)
