@@ -39,19 +39,19 @@ public class DupeFinderProjectFileFilter
     @Override
     public boolean accept( final File f )
     {
-        if( null != f )
+        if ( null != f )
         {
             final String fileName = f.getName();
 
-            if( fileName.endsWith( suffix ) )
+            if ( fileName.endsWith( suffix ) )
                 return true;
 
             // further examine the filename extension
             final int pos = fileName.lastIndexOf( '.' );
-            if( pos >= 0 )
+            if ( pos >= 0 )
             {
                 final String extension = fileName.substring( pos );
-                if( suffix.equalsIgnoreCase( extension ) )
+                if ( suffix.equalsIgnoreCase( extension ) )
                     return true;
             }
         }

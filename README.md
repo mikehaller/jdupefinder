@@ -1,16 +1,15 @@
-> **Archive notice:** This project is an archive of experiments from 20+ years
-> ago. It is not a mature project, is not maintained, and is provided as-is
-> for historical reference.
->
-> **Legal notice:** This project is **not legally cleared for open-sourcing**.
-> Any license file in this repository is historical and does not grant rights
-> of reuse.
-
 # JDupeFinder
+
+[![Build](https://github.com/mikehaller/jdupefinder/actions/workflows/build.yml/badge.svg)](https://github.com/mikehaller/jdupefinder/actions/workflows/build.yml)
 
 A duplicate file finder with **perceptual image hashing** (pHash) and a
 **virtual filesystem abstraction layer**. Includes a Swing-based graphical
 user interface.
+
+> **Archive notice:** This project is an archive of experiments from 20+
+> years ago. It is not a mature project and is provided as-is for
+> historical reference. See the [development guide](docs/DEVELOPMENT.md)
+> for build instructions.
 
 ## Features
 
@@ -41,8 +40,17 @@ mvn package
 ## Running
 
 ```sh
-mvn exec:java -Dexec.mainClass="de.haller.tools.jdupefinder.ui.main.JDupeFinder"
+mvn exec:java
 ```
+
+Launches the Swing UI (`de.haller.tools.jdupefinder.ui.main.UI`).
+
+## Documentation
+
+- [Development guide](docs/DEVELOPMENT.md) — build, run, lint, tests,
+  pre-commit hooks
+- [Architecture](docs/ARCHITECTURE.md) — package overview and scan
+  pipeline
 
 ## License
 

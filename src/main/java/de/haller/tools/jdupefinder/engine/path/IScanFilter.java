@@ -23,5 +23,5 @@ public interface IScanFilter
      * @return <code>true</code> to recurse into the specified directory,<br>
      *         <code>false</code> to skip this directory.
      */
-    boolean recurseInto( final File directory );
+    boolean recurseInto( File directory );
 }

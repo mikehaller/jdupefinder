@@ -16,8 +16,8 @@ import de.haller.tools.jdupefinder.persistence.ConfigurationXMLPersister;
  */
 public class ApplicationConfigurationManager
 {
-    /** self-reference */
-    private final static ApplicationConfigurationManager self = new ApplicationConfigurationManager();
+    /** SELF-reference */
+    private static final ApplicationConfigurationManager SELF = new ApplicationConfigurationManager();
 
     /** managed instance of a configuration repository */
     private ApplicationConfiguration                     configuration;
@@ -29,7 +29,7 @@ public class ApplicationConfigurationManager
      */
     public static ApplicationConfigurationManager getInstance()
     {
-        return self;
+        return SELF;
     }
 
     /**
@@ -66,7 +66,7 @@ public class ApplicationConfigurationManager
     public synchronized ApplicationConfiguration getDefaultConfiguration()
         throws JAXBException
     {
-        if( null == this.configuration )
+        if ( null == this.configuration )
         {
             final String configFile = queryUserConfigurationFileName();
             final ConfigurationXMLPersister configPersister = new ConfigurationXMLPersister();
@@ -74,7 +74,7 @@ public class ApplicationConfigurationManager
             {
                 this.configuration = configPersister.load( new File( configFile ) );
             }
-            catch( final Exception e )
+            catch ( final Exception e )
             {
                 e.printStackTrace();
 
@@ -97,7 +97,7 @@ public class ApplicationConfigurationManager
     public void saveUserConfiguration()
         throws JAXBException, FileNotFoundException
     {
-        if( null != this.configuration )
+        if ( null != this.configuration )
         {
             // @@@PH only save if configuration was modified
 

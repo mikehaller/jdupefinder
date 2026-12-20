@@ -20,61 +20,61 @@ import javax.xml.bind.annotation.XmlTransient;
 @XmlAccessorType(XmlAccessType.NONE)
 public class ApplicationConfiguration
 {
-	/** property name constant: Look and Feel name */
-	public final static String			LOOKANDFEELNAME_NAME	= "lookAndFeelName";
+    /** property name constant: Look and Feel name */
+    public static final String          LOOKANDFEELNAME_NAME    = "lookAndFeelName";
 
-	/** the selected Look and Feel name */
-	private String						lookAndFeelName;
+    /** the selected Look and Feel name */
+    private String                      lookAndFeelName;
 
-	/** property change support for notification on data value changes */
-	@XmlTransient()
-	private final PropertyChangeSupport	propertyChangeSupport;
+    /** property change support for notification on data value changes */
+    @XmlTransient()
+    private final PropertyChangeSupport propertyChangeSupport;
 
-	/**
-	 * Default constructor.
-	 */
-	public ApplicationConfiguration()
-	{
-		super();
-		this.propertyChangeSupport = new PropertyChangeSupport(this);
-	}
+    /**
+     * Default constructor.
+     */
+    public ApplicationConfiguration()
+    {
+        super();
+        this.propertyChangeSupport = new PropertyChangeSupport(this);
+    }
 
-	/**
-	 * Return the <code>PropertyChangeSupport</code> instance to allow
-	 * listeners to register for changes.
-	 * 
-	 * @return
-	 *         the <code>PropertyChangeSupport</code> instance
-	 */
-	public PropertyChangeSupport propertyChangeSupport()
-	{
-		return this.propertyChangeSupport;
-	}
+    /**
+     * Return the <code>PropertyChangeSupport</code> instance to allow
+     * listeners to register for changes.
+     * 
+     * @return
+     *         the <code>PropertyChangeSupport</code> instance
+     */
+    public PropertyChangeSupport propertyChangeSupport()
+    {
+        return this.propertyChangeSupport;
+    }
 
-	/**
-	 * Return the configured <i>Look and Feel</i> name.
-	 * 
-	 * @return
-	 *         the configured <i>Look and Feel</i> name or <code>null</code>
-	 */
-	@XmlElement(name = "lookAndFeel")
-	public String getLookAndFeelName()
-	{
-		return lookAndFeelName;
-	}
+    /**
+     * Return the configured <i>Look and Feel</i> name.
+     * 
+     * @return
+     *         the configured <i>Look and Feel</i> name or <code>null</code>
+     */
+    @XmlElement(name = "lookAndFeel")
+    public String getLookAndFeelName()
+    {
+        return lookAndFeelName;
+    }
 
-	/**
-	 * Set a new <i>Look and Feel</i> name.
-	 * 
-	 * @param lookAndFeelName
-	 *            the new <i>Look and Feel</i> name
-	 */
-	public void setLookAndFeelName(String lookAndFeelName)
-	{
-		final String oldValue = this.lookAndFeelName;
-		this.lookAndFeelName = lookAndFeelName;
-		propertyChangeSupport.firePropertyChange(LOOKANDFEELNAME_NAME,
-				oldValue, lookAndFeelName);
-	}
+    /**
+     * Set a new <i>Look and Feel</i> name.
+     * 
+     * @param lookAndFeelName
+     *            the new <i>Look and Feel</i> name
+     */
+    public void setLookAndFeelName(String lookAndFeelName)
+    {
+        final String oldValue = this.lookAndFeelName;
+        this.lookAndFeelName = lookAndFeelName;
+        propertyChangeSupport.firePropertyChange(LOOKANDFEELNAME_NAME,
+                oldValue, lookAndFeelName);
+    }
 
 }

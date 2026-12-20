@@ -8,7 +8,6 @@ package de.haller.tools.jdupefinder.ui.actions;
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
-import javax.swing.JOptionPane;
 
 import de.haller.tools.jdupefinder.engine.model.ScanProject;
 import de.haller.tools.jdupefinder.ui.components.MainStatusBar;
@@ -25,30 +24,30 @@ import de.haller.tools.jdupefinder.ui.resource.ResourceController;
  */
 public class FileNewAction extends AbstractAction
 {
-	/**
-	 * serialVersionUID
-	 */
-	private static final long	serialVersionUID	= 8547614823875360634L;
+    /**
+     * serialVersionUID
+     */
+    private static final long   serialVersionUID    = 8547614823875360634L;
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(final ActionEvent e)
-	{
-		// TODO check for unsaved changes
-		// TODO check for running scans
+    /*
+     * (non-Javadoc)
+     * @see
+     * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+     */
+    public void actionPerformed(final ActionEvent e)
+    {
+        // TODO check for unsaved changes
+        // TODO check for running scans
 
-		UIModel.getInstance().setScanProject(new ScanProject());
-		UIModel.getInstance().setCurrentProjectFile(null);
+        UIModel.getInstance().setScanProject(new ScanProject());
+        UIModel.getInstance().setCurrentProjectFile(null);
 
-		// set status message
-		final String statusText = ResourceController
-				.getText("ui.dlg.new.result.new_succeeded");
-		final MainStatusBar.EStatusType statusType = MainStatusBar.EStatusType.SUCCESS;
+        // set status message
+        final String statusText = ResourceController
+                .getText("ui.dlg.new.result.new_succeeded");
+        final MainStatusBar.EStatusType statusType = MainStatusBar.EStatusType.SUCCESS;
 
-		UI.getUserInterface().getStatusBar().setStatus(statusType, statusText);
+        UI.getUserInterface().getStatusBar().setStatus(statusType, statusText);
 
-	}
+    }
 }

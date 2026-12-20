@@ -19,43 +19,43 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement(namespace = "http://www.haller-consult.com/schemas/dupefinder-20090810")
 public class ScanProject {
 
-	/** support for bean property changes */
-	private final PropertyChangeSupport propertyChangeSupport;
+    /** support for bean property changes */
+    private final PropertyChangeSupport propertyChangeSupport;
 
-	/** the set of scan groups in this project */
-	private final List<ScanGroup> scanGroups;
+    /** the set of scan groups in this project */
+    private final List<ScanGroup> scanGroups;
 
-	/**
-	 * Constructor.<br>
-	 */
-	public ScanProject() {
-		super();
-		this.propertyChangeSupport = new PropertyChangeSupport(this);
-		this.scanGroups = new ArrayList<ScanGroup>();
-	}
+    /**
+     * Constructor.<br>
+     */
+    public ScanProject() {
+        super();
+        this.propertyChangeSupport = new PropertyChangeSupport(this);
+        this.scanGroups = new ArrayList<ScanGroup>();
+    }
 
-	/**
-	 * Return the list of <code>ScanGroup</code>s.
-	 * <p>
-	 * <b>Note:</b> this list is read-only and cannot be modified.
-	 * </p>
-	 * 
-	 * @return the list of <code>ScanGroup</code>s
-	 */
-	@XmlElement(namespace = "http://www.haller-consult.com/schemas/dupefinder-20090810")
-	public List<ScanGroup> getScanGroups() {
-		return Collections.unmodifiableList(this.scanGroups);
-	}
+    /**
+     * Return the list of <code>ScanGroup</code>s.
+     * <p>
+     * <b>Note:</b> this list is read-only and cannot be modified.
+     * </p>
+     * 
+     * @return the list of <code>ScanGroup</code>s
+     */
+    @XmlElement(namespace = "http://www.haller-consult.com/schemas/dupefinder-20090810")
+    public List<ScanGroup> getScanGroups() {
+        return Collections.unmodifiableList(this.scanGroups);
+    }
 
-	/**
-	 * Add a <code>ScanGroup</code> to the group.
-	 * 
-	 * @param scanGroup
-	 *            the <code>ScanGroup</code> to add to the project.
-	 * @return <code>true</code> if added,<br>
-	 *         <code>false</code> if not added (since it was duplicate)
-	 */
-	public boolean addScanGroup(final ScanGroup scanGroup) {
-		return this.scanGroups.add(scanGroup);
-	}
+    /**
+     * Add a <code>ScanGroup</code> to the group.
+     * 
+     * @param scanGroup
+     *            the <code>ScanGroup</code> to add to the project.
+     * @return <code>true</code> if added,<br>
+     *         <code>false</code> if not added (since it was duplicate)
+     */
+    public boolean addScanGroup(final ScanGroup scanGroup) {
+        return this.scanGroups.add(scanGroup);
+    }
 }

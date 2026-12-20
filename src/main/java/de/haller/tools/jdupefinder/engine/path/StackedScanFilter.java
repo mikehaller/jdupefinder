@@ -25,7 +25,7 @@ class StackedScanFilter
      * @param filters
      *            the list of (delegate) filters to apply during scanning
      */
-    public StackedScanFilter( final List<IScanFilter> filters )
+    StackedScanFilter( final List<IScanFilter> filters )
     {
         this.filters = filters.toArray( new IScanFilter[ filters.size() ] );
     }
@@ -40,7 +40,7 @@ class StackedScanFilter
         for ( int index = 0; index < this.filters.length; ++index )
         {
             // abort on the first reject
-            if( !this.filters[index].recurseInto( directory ) )
+            if ( !this.filters[index].recurseInto( directory ) )
                 return false;
         }
 
@@ -58,7 +58,7 @@ class StackedScanFilter
         for ( int index = 0; index < this.filters.length; ++index )
         {
             // abort on the first reject
-            if( !this.filters[index].accept( pathname ) )
+            if ( !this.filters[index].accept( pathname ) )
                 return false;
         }
 

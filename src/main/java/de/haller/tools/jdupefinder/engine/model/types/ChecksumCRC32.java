@@ -28,10 +28,10 @@ public class ChecksumCRC32
     public ChecksumCRC32( final int iCrc32 )
     {
         this.crc32 = new byte[ 4 ];
-        this.crc32[0] = (byte)( ( iCrc32 & 0xff000000 ) >> 24 );
-        this.crc32[1] = (byte)( ( iCrc32 & 0x00ff0000 ) >> 16 );
-        this.crc32[2] = (byte)( ( iCrc32 & 0x0000ff00 ) >> 8 );
-        this.crc32[3] = (byte)( ( iCrc32 & 0x000000ff ) );
+        this.crc32[0] = (byte) ( ( iCrc32 & 0xff000000 ) >> 24 );
+        this.crc32[1] = (byte) ( ( iCrc32 & 0x00ff0000 ) >> 16 );
+        this.crc32[2] = (byte) ( ( iCrc32 & 0x0000ff00 ) >> 8 );
+        this.crc32[3] = (byte) ( ( iCrc32 & 0x000000ff ) );
     }
 
     /**
@@ -42,7 +42,7 @@ public class ChecksumCRC32
      */
     public ChecksumCRC32( final byte[] cbCrc32 )
     {
-        if( cbCrc32.length != 4 )
+        if ( cbCrc32.length != 4 )
         {
             throw new IllegalArgumentException( "CRC32 byte array is not 4 bytes, but " + cbCrc32.length + " bytes in length" );
         }
@@ -79,17 +79,17 @@ public class ChecksumCRC32
      */
     public int compareTo( final ChecksumCRC32 o )
     {
-        if( null == o )
+        if ( null == o )
             return 1;
 
         for ( int i = 0; i <= 3; ++i )
         {
             final int rc = this.crc32[i] - o.crc32[i];
-            if( rc < 0 )
+            if ( rc < 0 )
             {
                 return -1;
             }
-            else if( rc > 0 )
+            else if ( rc > 0 )
             {
                 return 1;
             }
@@ -108,7 +108,7 @@ public class ChecksumCRC32
     protected Object clone()
         throws CloneNotSupportedException
     {
-        final ChecksumCRC32 clone = (ChecksumCRC32)super.clone();
+        final ChecksumCRC32 clone = (ChecksumCRC32) super.clone();
         return clone;
     }
 

@@ -27,7 +27,7 @@ public interface IDupeScanner
      * @throws IOException
      *             for any i/o-related exception
      */
-    ChecksumCRC32 getCRC32( final IResource resource )
+    ChecksumCRC32 getCRC32( IResource resource )
         throws IOException;
 
     /**
@@ -42,6 +42,6 @@ public interface IDupeScanner
      *             for any i/o-related exception
      * @throws DigestException
      */
-    ChecksumMD5 getMD5( final IResource resource )
+    ChecksumMD5 getMD5( IResource resource )
         throws IOException, DigestException;
 }

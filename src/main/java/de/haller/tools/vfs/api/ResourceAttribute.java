@@ -49,7 +49,7 @@ public class ResourceAttribute<T>
      */
     public T getValue( final IResourceMetaData metaData )
     {
-        final T value = (T)metaData.getAttributeValue( this );
+        final T value = (T) metaData.getAttributeValue( this );
         return value;
     }
 }

@@ -20,40 +20,40 @@ import javax.swing.UIManager.LookAndFeelInfo;
 public class LookAndFeelListCellRenderer extends DefaultListCellRenderer
 {
 
-	@Override
-	public Component getListCellRendererComponent(JList list, Object value,
-			int index, boolean isSelected, boolean cellHasFocus)
-	{
-		final Object v;
+    @Override
+    public Component getListCellRendererComponent(JList list, Object value,
+            int index, boolean isSelected, boolean cellHasFocus)
+    {
+        final Object v;
 
-		final String strText;
-		final String strTooltip;
+        final String strText;
+        final String strTooltip;
 
-		if (value instanceof LookAndFeel)
-		{
-			final LookAndFeel lookAndFeel = (LookAndFeel) value;
-			strText = lookAndFeel.getName();
-			strTooltip = lookAndFeel.getDescription();
-		}
-		else if( value instanceof LookAndFeelInfo )
-		{
-			final LookAndFeelInfo lookAndFeelInfo = (LookAndFeelInfo) value;
-			strText = lookAndFeelInfo.getName();
-			strTooltip = lookAndFeelInfo.getClassName();			
-		}
-		else
-		{
-			strText = String.valueOf(value);
-			strTooltip = null;
-		}
+        if (value instanceof LookAndFeel)
+        {
+            final LookAndFeel lookAndFeel = (LookAndFeel) value;
+            strText = lookAndFeel.getName();
+            strTooltip = lookAndFeel.getDescription();
+        }
+        else if ( value instanceof LookAndFeelInfo )
+        {
+            final LookAndFeelInfo lookAndFeelInfo = (LookAndFeelInfo) value;
+            strText = lookAndFeelInfo.getName();
+            strTooltip = lookAndFeelInfo.getClassName();            
+        }
+        else
+        {
+            strText = String.valueOf(value);
+            strTooltip = null;
+        }
 
-		final JLabel c = (JLabel) super.getListCellRendererComponent(list,
-				value, index, isSelected, cellHasFocus);
+        final JLabel c = (JLabel) super.getListCellRendererComponent(list,
+                value, index, isSelected, cellHasFocus);
 
-		c.setText(strText);
-		c.setToolTipText(strTooltip);
+        c.setText(strText);
+        c.setToolTipText(strTooltip);
 
-		return c;
-	}
+        return c;
+    }
 
 }

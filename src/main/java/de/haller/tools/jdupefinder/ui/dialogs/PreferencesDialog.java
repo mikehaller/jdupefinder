@@ -81,7 +81,7 @@ public class PreferencesDialog
         {
             listOfLookAndFeels.add( lafi );
         }
-        if( null != UIManager.getAuxiliaryLookAndFeels() )
+        if ( null != UIManager.getAuxiliaryLookAndFeels() )
             for ( final LookAndFeel laf : UIManager.getAuxiliaryLookAndFeels() )
             {
                 listOfLookAndFeels.add( laf );
@@ -133,35 +133,36 @@ public class PreferencesDialog
     {
         boolean dismissDialog = false;
 
-        if( ActionFactory.ACTIONCOMMAND_OK.equals( e.getActionCommand() ) )
+        if ( ActionFactory.ACTIONCOMMAND_OK.equals( e.getActionCommand() ) )
         {
             // apply the new values
             Object laf = cbLookAndFeel.getSelectedItem();
-            if( null != laf )
+            if ( null != laf )
             {
                 try
                 {
                     // push into the configuration
                     ApplicationConfiguration config = ApplicationConfigurationManager.getInstance().getDefaultConfiguration();
 
-                    if( laf instanceof LookAndFeel )
+                    if ( laf instanceof LookAndFeel )
                     {
-                        final LookAndFeel lookAndFeel = (LookAndFeel)laf;
+                        final LookAndFeel lookAndFeel = (LookAndFeel) laf;
                         config.setLookAndFeelName( lookAndFeel.getName() );
                         UIManager.setLookAndFeel( lookAndFeel );
                     }
-                    else if( laf instanceof LookAndFeelInfo )
+                    else if ( laf instanceof LookAndFeelInfo )
                     {
-                        final LookAndFeelInfo lookAndFeelInfo = (LookAndFeelInfo)laf;
+                        final LookAndFeelInfo lookAndFeelInfo = (LookAndFeelInfo) laf;
                         config.setLookAndFeelName( lookAndFeelInfo.getName() );
-                        UIManager.setLookAndFeel( ( (LookAndFeelInfo)laf ).getClassName() );
+                        UIManager.setLookAndFeel( ( (LookAndFeelInfo) laf ).getClassName() );
                     }
                     else
+                    {
                         // unknown object type
-                        ;
+                    }
 
                 }
-                catch( final Exception x )
+                catch ( final Exception x )
                 {
                     // TODO
                     x.printStackTrace();
@@ -170,12 +171,12 @@ public class PreferencesDialog
 
             dismissDialog = true;
         }
-        else if( ActionFactory.ACTIONCOMMAND_CANCEL.equals( e.getActionCommand() ) )
+        else if ( ActionFactory.ACTIONCOMMAND_CANCEL.equals( e.getActionCommand() ) )
         {
             dismissDialog = true;
         }
 
-        if( dismissDialog )
+        if ( dismissDialog )
         {
             this.dispose();
         }

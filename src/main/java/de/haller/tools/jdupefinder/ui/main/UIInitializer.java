@@ -53,14 +53,14 @@ public class UIInitializer
     private void initializeLookAndFeel()
     {
         // 1 - Look & Feel
-        if( !Utils.isEmpty( configuration.getLookAndFeelName() ) )
+        if ( !Utils.isEmpty( configuration.getLookAndFeelName() ) )
         {
             final String lafiName = configuration.getLookAndFeelName();
             final List<LookAndFeelInfo> listOfLAFs = new ArrayList<LookAndFeelInfo>();
             listOfLAFs.addAll( Arrays.asList( UIManager.getInstalledLookAndFeels() ) );
 
             final LookAndFeel[] auxiliaryLAFs = UIManager.getAuxiliaryLookAndFeels();
-            if( null != auxiliaryLAFs )
+            if ( null != auxiliaryLAFs )
             {
                 for ( final LookAndFeel laf : auxiliaryLAFs )
                 {
@@ -73,20 +73,20 @@ public class UIInitializer
             LookAndFeelInfo selectedLookAndFeelInfo = null;
             for ( final LookAndFeelInfo lafi : listOfLAFs )
             {
-                if( lafi.getName().equals( lafiName ) )
+                if ( lafi.getName().equals( lafiName ) )
                 {
                     selectedLookAndFeelInfo = lafi;
                     break;
                 }
             }
 
-            if( null != selectedLookAndFeelInfo )
+            if ( null != selectedLookAndFeelInfo )
             {
                 try
                 {
                     UIManager.setLookAndFeel( selectedLookAndFeelInfo.getClassName() );
                 }
-                catch( Exception e )
+                catch ( Exception e )
                 {
                     // TODO Auto-generated catch block
                     e.printStackTrace();

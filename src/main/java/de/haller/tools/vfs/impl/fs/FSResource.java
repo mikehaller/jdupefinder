@@ -68,7 +68,7 @@ public class FSResource
     {
         final FSResource[] resources;
 
-        if( this.file.isDirectory() )
+        if ( this.file.isDirectory() )
         {
             final File[] files = this.file.listFiles();
             resources = FSResourceSystem.files2resources( files );
@@ -83,7 +83,7 @@ public class FSResource
 
     public synchronized FSResourceMetaData getMetaData()
     {
-        if( null == this.metaData )
+        if ( null == this.metaData )
         {
             this.metaData = new FSResourceMetaData( this );
         }

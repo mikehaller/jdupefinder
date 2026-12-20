@@ -89,7 +89,7 @@ public class DirectoryScanner
             this.dispatcher.post( event );
 
             // setup the filter(s)
-            if( this.filters.isEmpty() )
+            if ( this.filters.isEmpty() )
                 this.effectiveFilter = NoFilter.INSTANCE;
             else
             {
@@ -103,7 +103,7 @@ public class DirectoryScanner
             // 1 - iterate over all directories in the scanGroup
             final List<ScanDirectory> scanDirectories = this.scanGroup.getScanDirectories();
             final Iterator<ScanDirectory> iterDirectories = scanDirectories.iterator();
-            while( iterDirectories.hasNext() )
+            while ( iterDirectories.hasNext() )
             {
                 final ScanDirectory scanDirectory = iterDirectories.next();
                 final File path = scanDirectory.getAbsolutePath();
@@ -118,7 +118,7 @@ public class DirectoryScanner
         {
             // 2 - send completed event
             final IEngineEvent event;
-            if( success )
+            if ( success )
             {
                 event = new DirectoryScannerEvent( this, IEngineEvent.EventType.Normal,
                         DirectoryScannerEvent.EventCode.CompletedSuccessfully );
@@ -143,12 +143,12 @@ public class DirectoryScanner
     {
         // 1.1 - scan the directory
         {
-            if( !path.exists() )
+            if ( !path.exists() )
             {
                 this.dispatcher.post( new DirectoryScannerEvent( this, IEngineEvent.EventType.Error,
                         DirectoryScannerEvent.EventCode.PathNotFound, path ) );
             }
-            else if( !path.canRead() )
+            else if ( !path.canRead() )
             {
                 this.dispatcher.post( new DirectoryScannerEvent( this, IEngineEvent.EventType.Error,
                         DirectoryScannerEvent.EventCode.AccessDenied, path ) );
@@ -159,7 +159,7 @@ public class DirectoryScanner
                 final File[] currentFiles = path.listFiles( this.effectiveFilter );
 
                 // 1.3 - post events
-                if( null != currentFiles )
+                if ( null != currentFiles )
                 {
                     this.dispatcher.post( new DirectoryScannerEvent( this, IEngineEvent.EventType.Normal,
                             DirectoryScannerEvent.EventCode.Scanned, path, currentFiles ) );
@@ -167,7 +167,7 @@ public class DirectoryScanner
                     // 1.4 - recurse into subdirectories
                     for ( final File dir : currentFiles )
                     {
-                        if( dir.isDirectory() && this.effectiveFilter.recurseInto( dir ) )
+                        if ( dir.isDirectory() && this.effectiveFilter.recurseInto( dir ) )
                         {
                             scan( dir );
                         }

@@ -22,20 +22,20 @@ import de.haller.tools.jdupefinder.ui.main.UI;
  */
 public class EditPropertiesAction extends AbstractAction
 {
-	/**
-	 * serialVersionUID
-	 */
-	private static final long	serialVersionUID	= 8547614823875360634L;
+    /**
+     * serialVersionUID
+     */
+    private static final long   serialVersionUID    = 8547614823875360634L;
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(final ActionEvent e)
-	{
-		// TODO open properties dialog for the current project
-		JOptionPane.showConfirmDialog(UI.getUserInterface().getMainFrame(),
-				"Not yet supported");
-	}
+    /*
+     * (non-Javadoc)
+     * @see
+     * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+     */
+    public void actionPerformed(final ActionEvent e)
+    {
+        // TODO open properties dialog for the current project
+        JOptionPane.showConfirmDialog(UI.getUserInterface().getMainFrame(),
+                "Not yet supported");
+    }
 }

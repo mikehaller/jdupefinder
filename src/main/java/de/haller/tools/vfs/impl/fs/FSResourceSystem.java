@@ -57,7 +57,7 @@ public class FSResourceSystem
         // TODO check out file:// URLs
 
         final File file = new File( path.getPathName() );
-        if( !file.exists() )
+        if ( !file.exists() )
         {
             throw new FileNotFoundException( path.getPathName() );
         }
@@ -78,7 +78,7 @@ public class FSResourceSystem
     {
         final FSResource[] resources;
 
-        if( null != files )
+        if ( null != files )
         {
             resources = new FSResource[ files.length ];
             for ( int i = 0; i < files.length; ++i )

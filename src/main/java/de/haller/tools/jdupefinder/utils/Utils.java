@@ -24,13 +24,13 @@ public class Utils
      */
     public static boolean isEmpty( String text )
     {
-        if( null == text )
+        if ( null == text )
             return true;
 
-        if( 0 == text.length() )
+        if ( 0 == text.length() )
             return true;
 
-        if( 0 == text.trim().length() )
+        if ( 0 == text.trim().length() )
             return true;
 
         return false;
@@ -46,7 +46,7 @@ public class Utils
      */
     public static void centerComponent( final Component c )
     {
-        if( null == c || null == c.getParent() )
+        if ( null == c || null == c.getParent() )
             return;
 
         final Dimension parentSize = c.getParent().getSize();
@@ -56,6 +56,6 @@ public class Utils
         final double dx = 0.5d * ( parentSize.getWidth() - childSize.getWidth() ) + parentPos.getX();
         final double dy = 0.5d * ( parentSize.getHeight() - childSize.getHeight() ) + parentPos.getY();
 
-        c.setLocation( (int)dx, (int)dy );
+        c.setLocation( (int) dx, (int) dy );
     }
 }

@@ -23,5 +23,5 @@ public interface IResourceMetaData
      *            the attribute to lookup
      * @return the attribute's value or <code>null</code>
      */
-    <T> T getAttributeValue( final ResourceAttribute<T> attribute );
+    <T> T getAttributeValue( ResourceAttribute<T> attribute );
 }

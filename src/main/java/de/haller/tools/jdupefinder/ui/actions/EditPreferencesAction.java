@@ -8,7 +8,6 @@ package de.haller.tools.jdupefinder.ui.actions;
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
-import javax.swing.JOptionPane;
 
 import de.haller.tools.jdupefinder.ui.dialogs.PreferencesDialog;
 import de.haller.tools.jdupefinder.ui.main.UI;
@@ -23,24 +22,24 @@ import de.haller.tools.jdupefinder.ui.main.UI;
  */
 public class EditPreferencesAction extends AbstractAction
 {
-	/**
-	 * serialVersionUID
-	 */
-	private static final long	serialVersionUID	= 8547614823875360634L;
+    /**
+     * serialVersionUID
+     */
+    private static final long   serialVersionUID    = 8547614823875360634L;
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(final ActionEvent e)
-	{
-		// Open properties dialog for the current project
-		final PreferencesDialog dlg = new PreferencesDialog(UI
-				.getUserInterface().getMainFrame());
-		dlg.setVisible(true);
+    /*
+     * (non-Javadoc)
+     * @see
+     * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+     */
+    public void actionPerformed(final ActionEvent e)
+    {
+        // Open properties dialog for the current project
+        final PreferencesDialog dlg = new PreferencesDialog(UI
+                .getUserInterface().getMainFrame());
+        dlg.setVisible(true);
 
-		// JOptionPane.showConfirmDialog(UI.getUserInterface().getMainFrame(),
-		// "Not yet supported");
-	}
+        // JOptionPane.showConfirmDialog(UI.getUserInterface().getMainFrame(),
+        // "Not yet supported");
+    }
 }

@@ -22,8 +22,8 @@ import java.util.ResourceBundle;
  */
 public class ResourceController
 {
-    /** the basename for resource lookup */
-    private final static String basename = ResourceController.class.getPackage().getName() + ".texts";
+    /** the BASENAME for resource lookup */
+    private static final String BASENAME = ResourceController.class.getPackage().getName() + ".texts";
 
     /**
      * Lookup an internationalized resource text by the specified
@@ -37,10 +37,10 @@ public class ResourceController
     {
         try
         {
-            final ResourceBundle bundle = ResourceBundle.getBundle( basename );
+            final ResourceBundle bundle = ResourceBundle.getBundle( BASENAME );
             return bundle.getString( key );
         }
-        catch( final MissingResourceException e )
+        catch ( final MissingResourceException e )
         {
             return "Missing Resource [" + key + "]";
         }
@@ -65,10 +65,10 @@ public class ResourceController
     {
         try
         {
-            final ResourceBundle bundle = ResourceBundle.getBundle( basename );
+            final ResourceBundle bundle = ResourceBundle.getBundle( BASENAME );
             return bundle.getString( key );
         }
-        catch( final MissingResourceException e )
+        catch ( final MissingResourceException e )
         {
             return defaultText;
         }

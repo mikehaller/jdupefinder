@@ -17,5 +17,5 @@ jobs:
           java-version: "17"
           distribution: "temurin"
           cache: maven
-      - name: Build with Maven
+      - name: Lint (Checkstyle) and build
         run: mvn --batch-mode verify

@@ -20,25 +20,25 @@ public abstract class AbstractResourceMetaData
     implements IResourceMetaData
 {
     /** pre-defined attribute: the <i>size</i> of the resource */
-    public final static ResourceAttribute<Long>    ATTR_SIZE              = new ResourceAttribute<Long>( "size" );
+    public static final ResourceAttribute<Long>    ATTR_SIZE              = new ResourceAttribute<Long>( "size" );
 
     /** pre-defined attribute: the <i>last-modification</i> date of the resource */
-    public final static ResourceAttribute<Date>    ATTR_LAST_MODIFICATION = new ResourceAttribute<Date>( "lastModified" );
+    public static final ResourceAttribute<Date>    ATTR_LAST_MODIFICATION = new ResourceAttribute<Date>( "lastModified" );
 
     /** pre-defined attribute: the <i>creation</i> date of the resource */
-    public final static ResourceAttribute<Date>    ATTR_CREATION          = new ResourceAttribute<Date>( "created" );
+    public static final ResourceAttribute<Date>    ATTR_CREATION          = new ResourceAttribute<Date>( "created" );
 
     /** pre-defined attribute: the <i>canRead</i> flag of the resource */
-    public final static ResourceAttribute<Boolean> ATTR_CANREAD           = new ResourceAttribute<Boolean>( "canRead" );
+    public static final ResourceAttribute<Boolean> ATTR_CANREAD           = new ResourceAttribute<Boolean>( "canRead" );
 
     /** pre-defined attribute: the <i>canWrite</i> flag of the resource */
-    public final static ResourceAttribute<Boolean> ATTR_CANWRITE          = new ResourceAttribute<Boolean>( "canWrite" );
+    public static final ResourceAttribute<Boolean> ATTR_CANWRITE          = new ResourceAttribute<Boolean>( "canWrite" );
 
     /** pre-defined attribute: the <i>canExecute</i> flag of the resource */
-    public final static ResourceAttribute<Boolean> ATTR_CANEXECUTE        = new ResourceAttribute<Boolean>( "canExecute" );
+    public static final ResourceAttribute<Boolean> ATTR_CANEXECUTE        = new ResourceAttribute<Boolean>( "canExecute" );
 
     /** pre-defined attribute: the <i>isHidden</i> flag of the resource */
-    public final static ResourceAttribute<Boolean> ATTR_ISHIDDEN          = new ResourceAttribute<Boolean>( "isHidden" );
+    public static final ResourceAttribute<Boolean> ATTR_ISHIDDEN          = new ResourceAttribute<Boolean>( "isHidden" );
 
     /**
      * Return the size of the resource in bytes. If no size could be determined,
@@ -49,7 +49,7 @@ public abstract class AbstractResourceMetaData
     public long getSize()
     {
         final Long size = ATTR_SIZE.getValue( this );
-        if( null == size )
+        if ( null == size )
         {
             // no size attribute available
             return -1;

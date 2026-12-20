@@ -65,7 +65,7 @@ public class SignatureFactory
             {
                 // get the requested signature calculator
                 final ISignatureCalculator calculator = this.mapOfCalculators.get( signatureIds[index] );
-                if( null == calculator )
+                if ( null == calculator )
                 {
                     // an unknown signature calculator was encountered
                     throw new NoSuchAlgorithmException( String.valueOf( signatureIds[index] ) );

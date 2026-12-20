@@ -35,7 +35,7 @@ public class SimpleDupeScanner
     private int determineBufferSize( final IResource resource )
     {
         final long length = resource.getMetaData().getAttributeValue( AbstractResourceMetaData.ATTR_SIZE );
-        final int bufferSize = (int)Math.min( length, 65536l );
+        final int bufferSize = (int) Math.min( length, 65536L );
         return bufferSize;
     }
 
@@ -71,17 +71,17 @@ public class SimpleDupeScanner
             do
             {
                 read = in.read( buffer );
-                if( read > 0 )
+                if ( read > 0 )
                 {
                     // update the digest
                     crc32.update( buffer, 0, read );
                 }
             }
-            while( read > 0 );
+            while ( read > 0 );
 
             // finalize the buffer
             final long temp = crc32.getValue();
-            result = new ChecksumCRC32( (int)temp );
+            result = new ChecksumCRC32( (int) temp );
         }
         finally
         {
@@ -105,7 +105,7 @@ public class SimpleDupeScanner
         {
             md5 = MessageDigest.getInstance( "MD5" );
         }
-        catch( final NoSuchAlgorithmException e )
+        catch ( final NoSuchAlgorithmException e )
         {
             // rethrow as runtime exception
             throw new RuntimeException( e );
@@ -119,13 +119,13 @@ public class SimpleDupeScanner
             do
             {
                 read = in.read( buffer );
-                if( read > 0 )
+                if ( read > 0 )
                 {
                     // update the digest
                     md5.digest( buffer, 0, read );
                 }
             }
-            while( read > 0 );
+            while ( read > 0 );
 
             // finalize the buffer
             final byte[] digest = md5.digest();

@@ -27,7 +27,7 @@ public class ChecksumMD5
      */
     public ChecksumMD5( final byte[] cbMD5 )
     {
-        if( cbMD5.length != 16 )
+        if ( cbMD5.length != 16 )
         {
             throw new IllegalArgumentException( "MD5 byte array is not 16 bytes, but " + cbMD5.length + " bytes in length" );
         }
@@ -53,17 +53,17 @@ public class ChecksumMD5
      */
     public int compareTo( final ChecksumMD5 o )
     {
-        if( null == o )
+        if ( null == o )
             return 1;
 
         for ( int i = 0; i <= 16; ++i )
         {
             final int rc = this.md5[i] - o.md5[i];
-            if( rc < 0 )
+            if ( rc < 0 )
             {
                 return -1;
             }
-            else if( rc > 0 )
+            else if ( rc > 0 )
             {
                 return 1;
             }
@@ -84,7 +84,7 @@ public class ChecksumMD5
     protected Object clone()
         throws CloneNotSupportedException
     {
-        final ChecksumMD5 clone = (ChecksumMD5)super.clone();
+        final ChecksumMD5 clone = (ChecksumMD5) super.clone();
         return clone;
     }
 

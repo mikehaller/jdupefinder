@@ -25,10 +25,10 @@ public class ImageController
     private final Map<String, Icon>      cacheIcons;
 
     /** private singleton instance */
-    private final static ImageController INSTANCE           = new ImageController();
+    private static final ImageController INSTANCE           = new ImageController();
 
     /** built-in image: help-browser */
-    public final static String           IMAGE_HELP_BROWSER = "help-browser.png";
+    public static final String           IMAGE_HELP_BROWSER = "help-browser.png";
 
     /**
      * Constructor.<br>
@@ -63,7 +63,7 @@ public class ImageController
     public synchronized Image getImage22x22( final String key )
     {
         Image image = this.cacheImages.get( key );
-        if( null == image )
+        if ( null == image )
         {
             image = loadImage22x22( key );
             this.cacheImages.put( key, image );
@@ -100,10 +100,10 @@ public class ImageController
     public synchronized Icon getIcon( final String key )
     {
         Icon icon = this.cacheIcons.get( key );
-        if( null == icon )
+        if ( null == icon )
         {
             final Image imageLarge = getImage22x22( key );
-            if( null != imageLarge )
+            if ( null != imageLarge )
             {
                 // scale the image?
                 // imageLarge.getScaledInstance( 0, 0, 0 )

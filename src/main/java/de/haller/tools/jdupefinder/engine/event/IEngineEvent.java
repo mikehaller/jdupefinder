@@ -21,7 +21,7 @@ public interface IEngineEvent
      * <li>abort - the sending operation has been aborted</li>
      * </ol>
      */
-    public enum EventType
+    enum EventType
     {
         /** normal <i>data</i> event */
         Normal,

@@ -11,7 +11,6 @@ import java.io.File;
 import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 import javax.xml.bind.JAXBException;
 
 import de.haller.tools.jdupefinder.engine.model.ScanProject;
@@ -31,108 +30,108 @@ import de.haller.tools.jdupefinder.ui.resource.ResourceController;
  */
 public class FileOpenAction extends AbstractAction
 {
-	/**
-	 * serialVersionUID
-	 */
-	// private static final long serialVersionUID = 8547614823875360634L;
+    /**
+     * serialVersionUID
+     */
+    // private static final long serialVersionUID = 8547614823875360634L;
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(final ActionEvent e)
-	{
-		// TODO check for unsaved changes
-		// TODO check for running scans
+    /*
+     * (non-Javadoc)
+     * @see
+     * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+     */
+    public void actionPerformed(final ActionEvent e)
+    {
+        // TODO check for unsaved changes
+        // TODO check for running scans
 
-		// Open and read the scan project
-		final UIModel uiModel = UIModel.getInstance();
-		final JFrame mainFrame = UI.getUserInterface().getMainFrame();
+        // Open and read the scan project
+        final UIModel uiModel = UIModel.getInstance();
+        final JFrame mainFrame = UI.getUserInterface().getMainFrame();
 
-		try
-		{
-			openFile(uiModel, mainFrame);
-		}
-		catch (JAXBException e1)
-		{
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-	}
+        try
+        {
+            openFile(uiModel, mainFrame);
+        }
+        catch (JAXBException e1)
+        {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+    }
 
-	/**
-	 * @param uiModel
-	 * @param mainFrame
-	 * @throws JAXBException
-	 */
-	private void openFile(final UIModel uiModel, final JFrame mainFrame)
-			throws JAXBException
-	{
-		// 1 - open file requester
-		final JFileChooser fileChooser;
-		if (null != uiModel.getCurrentProjectFile())
-		{
-			// open the requester in the last directory
-			fileChooser = new JFileChooser(uiModel.getCurrentProjectFile()
-					.getParentFile());
-			fileChooser.setSelectedFile(uiModel.getCurrentProjectFile());
-		}
-		else
-		{
-			// leave it to the system of where to open the requester
-			fileChooser = new JFileChooser();
-		}
+    /**
+     * @param uiModel
+     * @param mainFrame
+     * @throws JAXBException
+     */
+    private void openFile(final UIModel uiModel, final JFrame mainFrame)
+            throws JAXBException
+    {
+        // 1 - open file requester
+        final JFileChooser fileChooser;
+        if (null != uiModel.getCurrentProjectFile())
+        {
+            // open the requester in the last directory
+            fileChooser = new JFileChooser(uiModel.getCurrentProjectFile()
+                    .getParentFile());
+            fileChooser.setSelectedFile(uiModel.getCurrentProjectFile());
+        }
+        else
+        {
+            // leave it to the system of where to open the requester
+            fileChooser = new JFileChooser();
+        }
 
-		final String title = ResourceController.getText("ui.dlg.open.title");
-		fileChooser.setDialogTitle(title);
+        final String title = ResourceController.getText("ui.dlg.open.title");
+        fileChooser.setDialogTitle(title);
 
-		fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-		fileChooser.setMultiSelectionEnabled(false);
+        fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+        fileChooser.setMultiSelectionEnabled(false);
 
-		fileChooser.setFileFilter(new DupeFinderProjectFileFilter());
+        fileChooser.setFileFilter(new DupeFinderProjectFileFilter());
 
-		final String statusText;
-		final MainStatusBar.EStatusType statusType;
+        final String statusText;
+        final MainStatusBar.EStatusType statusType;
 
-		final int rc = fileChooser.showOpenDialog(mainFrame);
-		final File selectedFile = fileChooser.getSelectedFile();
-		switch (rc)
-		{
-			case JFileChooser.APPROVE_OPTION:
-				final ProjectXMLPersister persister = new ProjectXMLPersister();
-				final ScanProject loadedProject = persister.load(selectedFile);
-				uiModel.setScanProject(loadedProject);
+        final int rc = fileChooser.showOpenDialog(mainFrame);
+        final File selectedFile = fileChooser.getSelectedFile();
+        switch (rc)
+        {
+            case JFileChooser.APPROVE_OPTION:
+                final ProjectXMLPersister persister = new ProjectXMLPersister();
+                final ScanProject loadedProject = persister.load(selectedFile);
+                uiModel.setScanProject(loadedProject);
 
-				// if this succeeded, accept the selected file as new current
-				// project file
-				uiModel.setCurrentProjectFile(selectedFile);
+                // if this succeeded, accept the selected file as new current
+                // project file
+                uiModel.setCurrentProjectFile(selectedFile);
 
-				statusText = ResourceController.format(
-						"ui.dlg.open.result.open_succeeded", selectedFile
-								.getName());
-				statusType = MainStatusBar.EStatusType.SUCCESS;
+                statusText = ResourceController.format(
+                        "ui.dlg.open.result.open_succeeded", selectedFile
+                                .getName());
+                statusType = MainStatusBar.EStatusType.SUCCESS;
 
-				break;
+                break;
 
-			case JFileChooser.CANCEL_OPTION:
-				statusText = ResourceController
-						.getText("ui.dlg.open.result.open_cancelled");
-				statusType = MainStatusBar.EStatusType.INFO;
-				break;
+            case JFileChooser.CANCEL_OPTION:
+                statusText = ResourceController
+                        .getText("ui.dlg.open.result.open_cancelled");
+                statusType = MainStatusBar.EStatusType.INFO;
+                break;
 
-			default:
-				// shouldn't happen
-			case JFileChooser.ERROR_OPTION:
-				statusText = ResourceController
-						.format("ui.dlg.open.result.open_error", selectedFile
-								.getName());
-				statusType = MainStatusBar.EStatusType.ERROR;
-				break;
+            default:
+                // shouldn't happen
+            case JFileChooser.ERROR_OPTION:
+                statusText = ResourceController
+                        .format("ui.dlg.open.result.open_error", selectedFile
+                                .getName());
+                statusType = MainStatusBar.EStatusType.ERROR;
+                break;
 
-		}
+        }
 
-		// set status message
-		UI.getUserInterface().getStatusBar().setStatus(statusType, statusText);
-	}
+        // set status message
+        UI.getUserInterface().getStatusBar().setStatus(statusType, statusText);
+    }
 }

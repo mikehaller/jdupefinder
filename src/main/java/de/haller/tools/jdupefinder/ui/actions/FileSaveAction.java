@@ -27,67 +27,67 @@ import de.haller.tools.jdupefinder.ui.resource.ResourceController;
  */
 public class FileSaveAction extends AbstractAction
 {
-	/**
-	 * serialVersionUID
-	 */
-	// private static final long serialVersionUID = 8547614823875360634L;
+    /**
+     * serialVersionUID
+     */
+    // private static final long serialVersionUID = 8547614823875360634L;
 
-	/*
-	 * (non-Javadoc)
-	 * @see
-	 * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	public void actionPerformed(final ActionEvent e)
-	{
-		// Check for known filename
-		final UIModel uiModel = UIModel.getInstance();
-		final File projectFile = uiModel.getCurrentProjectFile();
-		if (null == projectFile || null == uiModel.getScanProject())
-		{
-			throw new IllegalStateException(
-					"Current project file or Scan Project must not be null");
-		}
+    /*
+     * (non-Javadoc)
+     * @see
+     * java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
+     */
+    public void actionPerformed(final ActionEvent e)
+    {
+        // Check for known filename
+        final UIModel uiModel = UIModel.getInstance();
+        final File projectFile = uiModel.getCurrentProjectFile();
+        if (null == projectFile || null == uiModel.getScanProject())
+        {
+            throw new IllegalStateException(
+                    "Current project file or Scan Project must not be null");
+        }
 
-		try
-		{
-			saveFile(uiModel, projectFile);
-		}
-		catch (FileNotFoundException e1)
-		{
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-		catch (JAXBException e1)
-		{
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-	}
+        try
+        {
+            saveFile(uiModel, projectFile);
+        }
+        catch (FileNotFoundException e1)
+        {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+        catch (JAXBException e1)
+        {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+    }
 
-	/**
-	 * Save the current project file.
-	 * 
-	 * @param uiModel
-	 *            the current UI model
-	 * @param projectFile
-	 *            the project file to save
-	 * @throws JAXBException
-	 *             if any JAX-B error occurs
-	 * @throws FileNotFoundException
-	 *             if the target file was not found
-	 */
-	private void saveFile(final UIModel uiModel, final File projectFile)
-			throws JAXBException, FileNotFoundException
-	{
-		// Save the project
-		final ProjectXMLPersister persister = new ProjectXMLPersister();
-		persister.save(projectFile, uiModel.getScanProject());
+    /**
+     * Save the current project file.
+     * 
+     * @param uiModel
+     *            the current UI model
+     * @param projectFile
+     *            the project file to save
+     * @throws JAXBException
+     *             if any JAX-B error occurs
+     * @throws FileNotFoundException
+     *             if the target file was not found
+     */
+    private void saveFile(final UIModel uiModel, final File projectFile)
+            throws JAXBException, FileNotFoundException
+    {
+        // Save the project
+        final ProjectXMLPersister persister = new ProjectXMLPersister();
+        persister.save(projectFile, uiModel.getScanProject());
 
-		final String statusText = ResourceController.format(
-				"ui.dlg.saveas.result.save_succeeded", projectFile.getName());
-		final MainStatusBar.EStatusType statusType = MainStatusBar.EStatusType.SUCCESS;
+        final String statusText = ResourceController.format(
+                "ui.dlg.saveas.result.save_succeeded", projectFile.getName());
+        final MainStatusBar.EStatusType statusType = MainStatusBar.EStatusType.SUCCESS;
 
-		// set status message
-		UI.getUserInterface().getStatusBar().setStatus(statusType, statusText);
-	}
+        // set status message
+        UI.getUserInterface().getStatusBar().setStatus(statusType, statusText);
+    }
 }

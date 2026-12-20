@@ -9,7 +9,6 @@ import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
-import java.io.FileNotFoundException;
 
 import javax.swing.Action;
 import javax.swing.ActionMap;
@@ -18,9 +17,6 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JToolBar;
-import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
-import javax.swing.UIManager.LookAndFeelInfo;
 import javax.xml.bind.JAXBException;
 
 import de.haller.tools.jdupefinder.config.ApplicationConfiguration;
@@ -35,7 +31,6 @@ import de.haller.tools.jdupefinder.ui.actions.FileSaveAsAction;
 import de.haller.tools.jdupefinder.ui.actions.HelpAboutAction;
 import de.haller.tools.jdupefinder.ui.components.MainStatusBar;
 import de.haller.tools.jdupefinder.ui.resource.ResourceController;
-import de.haller.tools.jdupefinder.utils.Utils;
 
 /**
  * The type <code>UI</code> is used to startup the graphical user interface of
@@ -56,28 +51,28 @@ public class UI
     private static UI            ui;
 
     /** action handle: File&rarr;New */
-    public final static String   ACTION_FILE_NEW         = "action.file_new";
+    public static final String   ACTION_FILE_NEW         = "action.file_new";
 
     /** action handle: File&rarr;Open ... */
-    public final static String   ACTION_FILE_OPEN        = "action.file_open";
+    public static final String   ACTION_FILE_OPEN        = "action.file_open";
 
     /** action handle: File&rarr;Save */
-    public final static String   ACTION_FILE_SAVE        = "action.file_save";
+    public static final String   ACTION_FILE_SAVE        = "action.file_save";
 
     /** action handle: File&rarr;Save as ... */
-    public final static String   ACTION_FILE_SAVEAS      = "action.file_saveas";
+    public static final String   ACTION_FILE_SAVEAS      = "action.file_saveas";
 
     /** action handle: File&rarr;Exit */
-    public final static String   ACTION_FILE_EXIT        = "action.file_exit";
+    public static final String   ACTION_FILE_EXIT        = "action.file_exit";
 
     /** action handle: Edit&rarr;Properties */
-    public final static String   ACTION_EDIT_PROPERTIES  = "action.edit_properties";
+    public static final String   ACTION_EDIT_PROPERTIES  = "action.edit_properties";
 
     /** action handle: Edit&rarr;Preferences */
-    public final static String   ACTION_EDIT_PREFERENCES = "action.edit_preferences";
+    public static final String   ACTION_EDIT_PREFERENCES = "action.edit_preferences";
 
     /** action handle: Help&rarr;About */
-    public final static String   ACTION_HELP_ABOUT       = "action.help_about";
+    public static final String   ACTION_HELP_ABOUT       = "action.help_about";
 
     /** map of registered actions */
     private ActionMap            actionMap;
@@ -198,7 +193,7 @@ public class UI
      */
     public Action getAction( final String id )
     {
-        if( null == this.actionMap )
+        if ( null == this.actionMap )
         {
             this.actionMap = createActions();
         }
@@ -405,7 +400,7 @@ public class UI
         {
             ApplicationConfigurationManager.getInstance().saveUserConfiguration();
         }
-        catch( Exception e )
+        catch ( Exception e )
         {
             // TODO Auto-generated catch block
             e.printStackTrace();

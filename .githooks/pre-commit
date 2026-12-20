@@ -1,0 +1,23 @@
+#!/bin/sh
+# Pre-commit hook: run Checkstyle lint and compile before allowing a commit.
+#
+# Enable once per clone with:
+#   git config core.hooksPath .githooks
+#
+# Requires JAVA_HOME and Maven on PATH (or a Maven wrapper, see docs/DEVELOPMENT.md).
+
+set -e
+
+if ! command -v mvn >/dev/null 2>&1; then
+    echo "pre-commit: 'mvn' not found on PATH - skipping lint." >&2
+    echo "pre-commit: install Maven or run 'mvn checkstyle:check' manually." >&2
+    exit 0
+fi
+
+echo "pre-commit: running Checkstyle..."
+mvn -q --batch-mode checkstyle:check
+
+echo "pre-commit: compiling..."
+mvn -q --batch-mode compile
+
+echo "pre-commit: all checks passed."

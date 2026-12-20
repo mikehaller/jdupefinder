@@ -76,7 +76,7 @@ public class ProjectXMLPersister
             {
                 fos.close();
             }
-            catch( IOException e )
+            catch ( IOException e )
             {
                 // don't care
             }
@@ -95,7 +95,7 @@ public class ProjectXMLPersister
     public ScanProject load( final File sourceFile )
         throws JAXBException
     {
-        final ScanProject project = (ScanProject)this.jaxbUnmarshaller.unmarshal( sourceFile );
+        final ScanProject project = (ScanProject) this.jaxbUnmarshaller.unmarshal( sourceFile );
         return project;
     }
 }

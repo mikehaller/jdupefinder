@@ -15,7 +15,7 @@ public class FSResourceMetaData
     extends AbstractResourceMetaData
 {
     /** array of supported attributes */
-    private final static ResourceAttribute<?>[] SUPPORTED_ATTRIBUTES = new ResourceAttribute<?>[] { ATTR_CANREAD, ATTR_CANWRITE,
+    private static final ResourceAttribute<?>[] SUPPORTED_ATTRIBUTES = new ResourceAttribute<?>[] { ATTR_CANREAD, ATTR_CANWRITE,
             ATTR_LAST_MODIFICATION, ATTR_SIZE, ATTR_CANEXECUTE, ATTR_ISHIDDEN };
 
     /** the associated resource */
@@ -42,38 +42,38 @@ public class FSResourceMetaData
     {
         final T result;
 
-        if( ATTR_SIZE.equals( attribute ) )
+        if ( ATTR_SIZE.equals( attribute ) )
         {
-            result = (T)Long.valueOf( this.resource.getFile().length() );
+            result = (T) Long.valueOf( this.resource.getFile().length() );
         }
-        else if( ATTR_CANREAD.equals( attribute ) )
+        else if ( ATTR_CANREAD.equals( attribute ) )
         {
-            result = (T)Boolean.valueOf( this.resource.getFile().canRead() );
+            result = (T) Boolean.valueOf( this.resource.getFile().canRead() );
         }
-        else if( ATTR_CANWRITE.equals( attribute ) )
+        else if ( ATTR_CANWRITE.equals( attribute ) )
         {
-            result = (T)Boolean.valueOf( this.resource.getFile().canWrite() );
+            result = (T) Boolean.valueOf( this.resource.getFile().canWrite() );
         }
-        else if( ATTR_CANREAD.equals( attribute ) )
+        else if ( ATTR_CANREAD.equals( attribute ) )
         {
-            result = (T)Boolean.valueOf( this.resource.getFile().canRead() );
+            result = (T) Boolean.valueOf( this.resource.getFile().canRead() );
         }
-        else if( ATTR_CANEXECUTE.equals( attribute ) )
+        else if ( ATTR_CANEXECUTE.equals( attribute ) )
         {
-            result = (T)Boolean.valueOf( this.resource.getFile().canExecute() );
+            result = (T) Boolean.valueOf( this.resource.getFile().canExecute() );
         }
-        else if( ATTR_ISHIDDEN.equals( attribute ) )
+        else if ( ATTR_ISHIDDEN.equals( attribute ) )
         {
-            result = (T)Boolean.valueOf( this.resource.getFile().isHidden() );
+            result = (T) Boolean.valueOf( this.resource.getFile().isHidden() );
         }
-        else if( ATTR_LAST_MODIFICATION.equals( attribute ) )
+        else if ( ATTR_LAST_MODIFICATION.equals( attribute ) )
         {
-            result = (T)new Date( this.resource.getFile().lastModified() );
+            result = (T) new Date( this.resource.getFile().lastModified() );
         }
         else
         {
             // not supported
-            result = (T)null;
+            result = (T) null;
         }
 
         return result;

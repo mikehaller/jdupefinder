@@ -17,7 +17,7 @@ final class NoFilter
     implements IScanFilter
 {
     /** static instance */
-    public final static IScanFilter INSTANCE = new NoFilter();
+    public static final IScanFilter INSTANCE = new NoFilter();
 
     /**
      * Private constructor.
@@ -32,7 +32,7 @@ final class NoFilter
      * 
      * @see de.haller.tools.jdupefinder.engine.path.IScanFilter#recurseInto(java.io.File)
      */
-    final public boolean recurseInto( final File directory )
+    public boolean recurseInto( final File directory )
     {
         return true;
     }
@@ -42,7 +42,7 @@ final class NoFilter
      * 
      * @see java.io.FileFilter#accept(java.io.File)
      */
-    final public boolean accept( final File pathname )
+    public boolean accept( final File pathname )
     {
         return true;
     }
